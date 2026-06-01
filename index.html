@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,7 +45,7 @@
     }
 
     html {
-      font-size: 16px;
+      font-size: 18px;
       scroll-behavior: smooth;
     }
 
@@ -56,37 +59,45 @@
     }
 
     .container {
-      max-width: 640px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 80px 24px 120px;
+      padding: 100px 32px 140px;
     }
 
     /* Header */
     header {
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
     .name {
-      font-size: 1.125rem;
+      font-size: 1.5rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      display: inline-flex;
+      position: relative;
+    }
+
+    .name .letter {
+      display: inline-block;
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .tagline {
-      font-size: 0.875rem;
+      font-size: 1rem;
       color: var(--text-muted);
       font-weight: 400;
     }
 
     /* About */
     .about {
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
     .about p {
-      font-size: 1.0625rem;
-      line-height: 1.8;
+      font-size: 1.125rem;
+      line-height: 1.85;
       color: var(--text);
       font-weight: 400;
     }
@@ -102,17 +113,17 @@
 
     /* Section */
     .section-label {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-faint);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     /* Projects */
     .projects {
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
     .project-list {
@@ -126,7 +137,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--border);
       text-decoration: none;
       color: inherit;
@@ -142,7 +153,7 @@
     }
 
     .project-name {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       font-weight: 500;
       color: var(--text);
       transition: color 0.2s ease;
@@ -153,7 +164,7 @@
     }
 
     .project-desc {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       color: var(--text-muted);
       text-align: right;
       flex-shrink: 0;
@@ -161,7 +172,7 @@
 
     .project-arrow {
       color: var(--text-faint);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       transition: color 0.2s ease, transform 0.2s ease;
       flex-shrink: 0;
     }
@@ -173,21 +184,21 @@
 
     /* Links */
     .links {
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
     .link-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      font-size: 0.8125rem;
+      padding: 10px 18px;
+      font-size: 0.875rem;
       font-weight: 500;
       color: var(--text-muted);
       text-decoration: none;
@@ -203,27 +214,27 @@
     }
 
     .link svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       opacity: 0.6;
     }
 
     /* Footer */
     footer {
-      padding-top: 32px;
+      padding-top: 36px;
       border-top: 1px solid var(--border);
     }
 
     footer p {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       color: var(--text-faint);
     }
 
-    /* Subtle entrance animations */
+    /* Entrance animations */
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -239,8 +250,10 @@
 
     /* Responsive */
     @media (max-width: 480px) {
+      html { font-size: 16px; }
+
       .container {
-        padding: 48px 20px 80px;
+        padding: 56px 20px 80px;
       }
 
       .project {
@@ -257,7 +270,7 @@
 <body>
   <div class="container">
     <header>
-      <div class="name">akorite</div>
+      <div class="name" id="name" aria-label="akorite"></div>
       <div class="tagline">builder · breaker · learner</div>
     </header>
 
@@ -308,5 +321,80 @@
       <p>built with curiosity</p>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const el = document.getElementById('name');
+      const from = 'akorite';
+      const to = 'keitaro';
+
+      // Create letter spans for "akorite"
+      const letters = from.split('').map((ch) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = ch;
+        el.appendChild(span);
+        return span;
+      });
+
+      // Wait for fonts + paint, then run the animation once
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          // Measure original positions
+          const origRects = letters.map((l) => l.getBoundingClientRect());
+
+          // Temporarily set text to "keitaro" to measure target positions
+          const targetChars = to.split('');
+          const originals = letters.map((l) => l.textContent);
+          targetChars.forEach((ch, i) => { letters[i].textContent = ch; });
+          const targetRects = letters.map((l) => l.getBoundingClientRect());
+
+          // Restore original text
+          originals.forEach((ch, i) => { letters[i].textContent = ch; });
+
+          // Disable CSS transition, apply transforms instantly to "keitaro" positions
+          letters.forEach((l) => { l.style.transition = 'none'; });
+          letters.forEach((l, i) => {
+            const dx = origRects[i].left - targetRects[i].left;
+            const dy = origRects[i].top - targetRects[i].top;
+            l.style.transform = `translate(${dx}px, ${dy}px)`;
+            l.textContent = targetChars[i];
+          });
+
+          // Force reflow
+          el.offsetHeight;
+
+          // Enable transition, animate to final (home) position
+          letters.forEach((l) => {
+            l.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), text-content 0.01s';
+          });
+
+          requestAnimationFrame(() => {
+            letters.forEach((l) => { l.style.transform = 'translate(0, 0)'; });
+
+            // After letters settle, crossfade text back to "akorite"
+            setTimeout(() => {
+              letters.forEach((l, i) => {
+                l.style.transition = 'opacity 0.25s ease';
+                l.style.opacity = '0';
+              });
+
+              setTimeout(() => {
+                originals.forEach((ch, i) => { letters[i].textContent = ch; });
+                letters.forEach((l) => { l.style.opacity = '1'; });
+
+                // Clean up inline styles
+                setTimeout(() => {
+                  letters.forEach((l) => {
+                    l.removeAttribute('style');
+                  });
+                }, 400);
+              }, 280);
+            }, 700);
+          });
+        }, 800);
+      });
+    })();
+  </script>
 </body>
 </html>
